@@ -1,0 +1,110 @@
+<!--
+  FILE: signup.html
+  ROLE: Sign-up page, split into TWO short steps on purpose:
+    Step 1 — name + email (tiny ask, easy to say yes to)
+    Step 2 — password, living situation, optional monthly budget
+  Answering a few personal questions makes the account feel "yours"
+  before it's even created. Logic lives in js/auth.js.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create your free account — Beacon</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/glass-3d.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="app-background"></div>
+  <div class="orb orb-1"></div>
+
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <a href="landing.html" class="lp-brand" style="display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.15rem;">
+        <img src="assets/beacon-logo.jpg" alt="Beacon logo" style="width:36px;height:36px;border-radius:9px;object-fit:cover;">
+        Beacon
+      </a>
+      <div>
+        <h2>Take control of your deadlines and your money.</h2>
+        <p>Set up in about 30 seconds. Free to use, no card needed.</p>
+        <ul class="auth-benefits">
+          <li><span>✅</span><span>One place for every task and due date</span></li>
+          <li><span>💳</span><span>Know exactly where your money goes</span></li>
+          <li><span>🎯</span><span>Budget bars warn you before you overspend</span></li>
+          <li><span>🔒</span><span>Your data stays on your device</span></li>
+        </ul>
+      </div>
+      <small>Already using Beacon? <a href="login.html" style="color:var(--accent);">Log in</a></small>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card glass">
+        <div class="progress">
+          <div class="progress__top"><span id="step-label">Step 1 of 2 — About you</span><span id="step-percent">50%</span></div>
+          <div class="progress__track"><div class="progress__fill" id="progress-fill"></div></div>
+        </div>
+
+        <h1>Create your account</h1>
+        <p class="auth-card__sub" id="step-sub">Let's start with the basics.</p>
+
+        <div class="auth-error" id="signup-error" role="alert" aria-live="polite"></div>
+
+        <form class="auth-form" id="signup-form" novalidate>
+          <!-- STEP 1 -->
+          <div class="step-panel" data-step="1">
+            <div class="field">
+              <label for="su-name">First name</label>
+              <input class="input" id="su-name" type="text" autocomplete="given-name" required placeholder="What should we call you?">
+            </div>
+            <div class="field">
+              <label for="su-email">Email</label>
+              <input class="input" id="su-email" type="email" autocomplete="email" required placeholder="you@college.edu">
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="next-btn">Continue →</button>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="step-panel" data-step="2" hidden>
+            <div class="field">
+              <label for="su-password">Create a password</label>
+              <div class="pw-wrap">
+                <input class="input" id="su-password" type="password" autocomplete="new-password" required placeholder="At least 8 characters">
+                <button type="button" class="pw-toggle" data-toggle-password aria-label="Show password">Show</button>
+              </div>
+              <div class="strength" id="strength" data-level="0"><i></i><i></i><i></i><i></i></div>
+              <div class="strength-label" id="strength-label"></div>
+            </div>
+            <div class="field">
+              <label>Where do you live?</label>
+              <div class="profile-type-grid" id="type-grid">
+                <button type="button" class="profile-type-option" data-type="day-scholar">Day Scholar</button>
+                <button type="button" class="profile-type-option is-selected" data-type="hostel">Hostel</button>
+                <button type="button" class="profile-type-option" data-type="pg">PG</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="su-budget">Monthly budget <span class="field__hint">(optional — you can change it later)</span></label>
+              <input class="input" id="su-budget" type="number" min="0" step="1" placeholder="e.g. 5000">
+            </div>
+            <div class="auth-row">
+              <button type="button" class="btn btn-ghost" id="back-btn">← Back</button>
+              <button type="submit" class="btn btn-primary btn-lg" id="signup-submit">Create my Beacon →</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="auth-divider">or</div>
+        <button type="button" class="btn" id="guest-btn" style="width:100%;">Just exploring? Continue as guest</button>
+
+        <p class="auth-fine">Free · No credit card · Data is stored on this device only</p>
+        <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

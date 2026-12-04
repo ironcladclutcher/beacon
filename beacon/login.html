@@ -1,0 +1,72 @@
+<!--
+  FILE: login.html
+  ROLE: Log-in page. Deliberately minimal (two fields) so returning
+  users get in fast. Offers "Continue as guest" so nobody is blocked
+  from trying the app. Logic lives in js/auth.js; styles in css/auth.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — Beacon</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/glass-3d.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="app-background"></div>
+  <div class="orb orb-1"></div>
+
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <a href="landing.html" class="lp-brand" style="display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.15rem;">
+        <img src="assets/beacon-logo.jpg" alt="Beacon logo" style="width:36px;height:36px;border-radius:9px;object-fit:cover;">
+        Beacon
+      </a>
+      <div>
+        <h2>Welcome back.</h2>
+        <p>Pick up right where you left off — your tasks, budgets and deadlines are waiting for you.</p>
+        <ul class="auth-benefits">
+          <li><span>✅</span><span>See what's due today at a glance</span></li>
+          <li><span>🎯</span><span>Check how much budget you have left</span></li>
+          <li><span>📅</span><span>Review the deadlines coming up this week</span></li>
+        </ul>
+      </div>
+      <small>🔒 Your data stays on this device.</small>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card glass">
+        <h1>Log in</h1>
+        <p class="auth-card__sub">Good to see you again.</p>
+
+        <div class="auth-error" id="login-error" role="alert" aria-live="polite"></div>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input class="input" id="login-email" type="email" autocomplete="email" required placeholder="you@college.edu">
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="pw-wrap">
+              <input class="input" id="login-password" type="password" autocomplete="current-password" required placeholder="Your password">
+              <button type="button" class="pw-toggle" data-toggle-password aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="login-submit">Log in →</button>
+        </form>
+
+        <div class="auth-divider">or</div>
+        <button type="button" class="btn" id="guest-btn" style="width:100%;">Continue as guest (with sample data)</button>
+
+        <p class="auth-switch">New to Beacon? <a href="signup.html">Create a free account</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beacon | Admin Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Existing Beacon styles -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/glass-3d.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- New admin stylesheet -->
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-page">
+
+<div class="admin-shell">
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <img src="assets/beacon-logo.jpg" alt="Beacon">
+      <div>
+        <h2>Beacon</h2>
+        <small>ADMIN PANEL</small>
+      </div>
+    </div>
+
+    <p class="nav-heading">WORKSPACE</p>
+
+    <nav>
+      <button class="nav-link active" data-page="overview">▦ Overview</button>
+      <button class="nav-link" data-page="users">♙ Users</button>
+      <button class="nav-link" data-page="tasks">☑ Task Analytics</button>
+      <button class="nav-link" data-page="expenses">▣ Expense Analytics</button>
+      <button class="nav-link" data-page="health">⌁ System Health</button>
+      <button class="nav-link" data-page="feedback">▤ Feedback</button>
+      <button class="nav-link" data-page="audit">◷ Audit Log</button>
+      <button class="nav-link" data-page="settings">⚙ Settings</button>
+    </nav>
+
+    <div class="privacy-box">
+      <h4>⬡ Privacy-first analytics</h4>
+      <p>
+        Individual tasks, notes and expense records
+        are not accessible here.
+      </p>
+    </div>
+
+    <small class="sidebar-footer">Beacon Admin · Prototype v1.0</small>
+
+  </aside>
+
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button id="menu-toggle" class="menu-toggle">☰</button>
+
+      <input
+        type="search"
+        id="global-search"
+        placeholder="Search users or sections..."
+      >
+
+      <div class="admin-profile">
+        <span class="demo-tag">DEMO DATA</span>
+        <div class="avatar">AD</div>
+        <span>Administrator</span>
+      </div>
+    </header>
+
+
+    <div class="content">
+
+      <div class="page-heading">
+        <div>
+          <small>BEACON CONTROL CENTRE</small>
+          <h1 id="page-title">Platform Overview</h1>
+          <p id="page-description">
+            Monitor Beacon's platform-wide activity.
+          </p>
+        </div>
+
+        <select id="date-range">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </div>
+
+
+      <div class="demo-notice">
+        ⓘ All displayed values are fictional sample data.
+        This prototype is not connected to real users.
+      </div>
+
+
+      <!-- OVERVIEW -->
+
+      <section class="page active" id="overview">
+
+        <div class="metrics">
+
+          <article class="metric">
+            <span>Total Accounts</span>
+            <h2>1,284</h2>
+            <small>↑ 8.3% vs previous period</small>
+          </article>
+
+          <article class="metric">
+            <span>Active Accounts</span>
+            <h2>862</h2>
+            <small>↑ 6.1% vs previous period</small>
+          </article>
+
+          <article class="metric">
+            <span>Tasks Completed</span>
+            <h2>8,492</h2>
+            <small>↑ 12.5% vs previous period</small>
+          </article>
+
+          <article class="metric">
+            <span>Expenses Recorded</span>
+            <h2>12,608</h2>
+            <small>↑ 10.2% vs previous period</small>
+          </article>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+          <article class="panel activity-panel">
+            <h3>Platform Activity</h3>
+            <p>Illustrative active-account trend</p>
+
+            <div class="chart">
+              <div class="chart-line">
+                <svg viewBox="0 0 700 200"
+                     preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="chartFill"
+                      x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%"
+                        stop-color="#45e6c9"
+                        stop-opacity=".3"/>
+                      <stop offset="100%"
+                        stop-color="#45e6c9"
+                        stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+
+                  <path
+                    d="M0 150 C60 130 70 120 120 125
+                    S180 90 220 110 S280 130 320 100
+                    S390 70 430 95 S480 65 520 80
+                    S590 35 630 55 S670 30 700 20
+                    L700 200 L0 200Z"
+                    fill="url(#chartFill)"
+                  />
+
+                  <path
+                    d="M0 150 C60 130 70 120 120 125
+                    S180 90 220 110 S280 130 320 100
+                    S390 70 430 95 S480 65 520 80
+                    S590 35 630 55 S670 30 700 20"
+                    fill="none"
+                    stroke="#45e6c9"
+                    stroke-width="3"
+                  />
+                </svg>
+              </div>
+
+              <div class="chart-labels">
+                <span>Nov 4</span>
+                <span>Nov 11</span>
+                <span>Nov 18</span>
+                <span>Nov 25</span>
+                <span>Dec 3</span>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="panel">
+            <h3>Task Completion</h3>
+            <p>Aggregate task distribution</p>
+
+            <div class="donut-container">
+              <div class="donut">
+                <div>
+                  <strong>73%</strong>
+                  <small>Completed</small>
+                </div>
+              </div>
+
+              <div class="legend">
+                <p>🟢 Completed <b>73%</b></p>
+                <p>🟡 Pending <b>18%</b></p>
+                <p>🔴 Overdue <b>9%</b></p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+
+        <div class="dashboard-grid bottom-grid">
+
+          <article class="panel">
+            <h3>Expense Categories</h3>
+            <p>Aggregated sample totals</p>
+
+            <div class="bar-list">
+              <div>
+                <span>Food & Mess</span>
+                <div class="bar"><i style="width:88%"></i></div>
+                <b>₹4,120</b>
+              </div>
+
+              <div>
+                <span>Transport</span>
+                <div class="bar"><i style="width:57%"></i></div>
+                <b>₹2,430</b>
+              </div>
+
+              <div>
+                <span>Books</span>
+                <div class="bar"><i style="width:34%"></i></div>
+                <b>₹1,210</b>
+              </div>
+
+              <div>
+                <span>Utilities</span>
+                <div class="bar"><i style="width:22%"></i></div>
+                <b>₹980</b>
+              </div>
+
+              <div>
+                <span>Other</span>
+                <div class="bar"><i style="width:15%"></i></div>
+                <b>₹760</b>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="panel">
+            <h3>Recent Platform Events</h3>
+
+            <div class="event">
+              <b>New account registered</b>
+              <small>Sample event · 2 min ago</small>
+            </div>
+
+            <div class="event">
+              <b>Task completion activity increased</b>
+              <small>Aggregate alert · 12 min ago</small>
+            </div>
+
+            <div class="event">
+              <b>Analytics summary generated</b>
+              <small>Sample event · 1 hour ago</small>
+            </div>
+          </article>
+
+
+          <article class="panel">
+            <h3>System Health</h3>
+
+            <div class="health-item">
+              Frontend <b>Operational</b>
+            </div>
+
+            <div class="health-item">
+              Local Storage <b>Browser-only</b>
+            </div>
+
+            <div class="health-item">
+              Backend API <b class="warning">Not connected</b>
+            </div>
+
+            <div class="health-item">
+              Authentication <b class="warning">Demo only</b>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- USERS -->
+
+      <section class="page" id="users">
+
+        <div class="section-heading">
+          <div>
+            <h2>Account Directory</h2>
+            <p>Sample account metadata only.</p>
+          </div>
+        </div>
+
+        <article class="panel">
+
+          <div class="table-controls">
+            <input id="user-search"
+              type="search"
+              placeholder="Search users...">
+
+            <select id="user-status">
+              <option value="all">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Account Type</th>
+                  <th>Joined</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="users-table"></tbody>
+            </table>
+          </div>
+
+          <small class="table-note">
+            Fictional accounts. No private student data is shown.
+          </small>
+
+        </article>
+
+      </section>
+
+
+      <!-- TASK ANALYTICS -->
+
+      <section class="page" id="tasks">
+
+        <div class="metrics">
+          <article class="metric">
+            <span>Total Tasks</span>
+            <h2>11,630</h2>
+          </article>
+
+          <article class="metric">
+            <span>Completed</span>
+            <h2>8,492</h2>
+          </article>
+
+          <article class="metric">
+            <span>Pending</span>
+            <h2>2,092</h2>
+          </article>
+
+          <article class="metric">
+            <span>Overdue</span>
+            <h2>1,046</h2>
+          </article>
+        </div>
+
+        <article class="panel">
+          <h3>Task Analytics</h3>
+          <p>
+            These are aggregate counts. Individual task titles,
+            descriptions, notes and deadlines are not retrieved.
+          </p>
+          <div class="privacy-message">
+            🔒 Individual task records are deliberately excluded.
+          </div>
+        </article>
+
+      </section>
+
+
+      <!-- EXPENSE ANALYTICS -->
+
+      <section class="page" id="expenses">
+
+        <div class="metrics">
+          <article class="metric">
+            <span>Transactions</span>
+            <h2>12,608</h2>
+          </article>
+
+          <article class="metric">
+            <span>Average Transaction</span>
+            <h2>₹186</h2>
+          </article>
+
+          <article class="metric">
+            <span>Top Category</span>
+            <h2>Food & Mess</h2>
+          </article>
+
+          <article class="metric">
+            <span>Categories</span>
+            <h2>8</h2>
+          </article>
+        </div>
+
+        <article class="panel">
+          <h3>Expense Analytics</h3>
+          <p>
+            Category-level spending patterns using illustrative
+            totals. Individual transaction descriptions and
+            personal budgets are excluded.
+          </p>
+
+          <div class="privacy-message">
+            🔒 No individual expense history is accessible.
+          </div>
+        </article>
+
+      </section>
+
+
+      <!-- SYSTEM HEALTH -->
+
+      <section class="page" id="health">
+        <article class="panel">
+          <h3>System Health</h3>
+          <p>
+            Beacon currently uses browser-based localStorage.
+            This is an architecture overview, not live monitoring.
+          </p>
+
+          <div class="health-grid">
+            <div>Frontend <b>Available locally</b></div>
+            <div>Storage <b>localStorage</b></div>
+            <div>Central Database <b class="warning">Not configured</b></div>
+            <div>Server Monitoring <b class="warning">Unavailable</b></div>
+            <div>Admin Authentication <b class="warning">Not implemented</b></div>
+            <div>Multi-user Support <b class="warning">Not implemented</b></div>
+          </div>
+        </article>
+      </section>
+
+
+      <!-- FEEDBACK -->
+
+      <section class="page" id="feedback">
+        <article class="panel">
+          <h3>Feedback Inbox</h3>
+          <p>
+            Placeholder for a future user-submitted feedback system.
+            No centralized feedback database is currently connected.
+          </p>
+        </article>
+      </section>
+
+
+      <!-- AUDIT LOG -->
+
+      <section class="page" id="audit">
+        <article class="panel">
+          <h3>Administrative Activity</h3>
+
+          <div class="event">
+            <b>Admin dashboard opened</b>
+            <small>Prototype session</small>
+          </div>
+
+          <div class="event">
+            <b>Account status filter used</b>
+            <small>Demo interaction</small>
+          </div>
+
+          <div class="event">
+            <b>Analytics page viewed</b>
+            <small>Prototype session</small>
+          </div>
+        </article>
+      </section>
+
+
+      <!-- SETTINGS -->
+
+      <section class="page" id="settings">
+        <article class="panel">
+          <h3>Admin Settings</h3>
+
+          <div class="health-item">
+            Admin Access
+            <b class="warning">Not secured</b>
+          </div>
+
+          <div class="health-item">
+            Analytics Privacy
+            <b>Aggregate only</b>
+          </div>
+
+          <div class="health-item">
+            Data Source
+            <b>Mock data</b>
+          </div>
+        </article>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      Beacon Admin Prototype
+      <span>HTML · CSS · Vanilla JavaScript</span>
+    </footer>
+
+  </main>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

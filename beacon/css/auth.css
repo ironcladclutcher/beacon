@@ -1,0 +1,80 @@
+/* ============================================================
+   FILE: css/auth.css
+   ROLE: Styles for login.html and signup.html. A split-screen
+   layout: a brand/benefit panel on the left (reminds the visitor
+   WHY they're signing up) and the form card on the right (kept
+   short and distraction-free). Collapses to a single column on
+   small screens. Reuses tokens from reset.css and form inputs /
+   .profile-type-option from components.css.
+   ============================================================ */
+
+.auth-shell { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 100vh; }
+
+/* ---------- Left: brand + benefits ---------- */
+.auth-aside {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding: 40px 52px;
+  background: linear-gradient(160deg, rgba(69,230,201,0.15), rgba(21,24,36,0.92) 58%);
+  border-right: 1px solid var(--surface-border);
+}
+.auth-aside h2 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.15; margin-bottom: 14px; }
+.auth-aside p { color: var(--text-secondary); max-width: 400px; }
+.auth-benefits { display: grid; gap: 14px; margin-top: 28px; }
+.auth-benefits li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.95rem; }
+.auth-benefits li span:first-child { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-dim); flex-shrink: 0; }
+.auth-aside small { color: var(--text-faint); }
+
+/* ---------- Right: form card ---------- */
+.auth-main { display: flex; align-items: center; justify-content: center; padding: 32px 24px; }
+.auth-card { width: 100%; max-width: 440px; padding: 36px; }
+.auth-card h1 { font-size: 1.6rem; margin-bottom: 6px; }
+.auth-card__sub { color: var(--text-secondary); margin-bottom: 24px; font-size: 0.95rem; }
+
+.auth-form .field { margin-bottom: 16px; }
+.auth-form .btn { width: 100%; }
+.auth-row { display: flex; gap: 10px; margin-top: 8px; }
+.auth-row .btn-ghost { width: auto; white-space: nowrap; flex-shrink: 0; }
+.auth-row .btn-primary { flex: 1; }
+
+.pw-wrap { position: relative; }
+.pw-wrap .input { padding-right: 64px; }
+.pw-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); padding: 6px 10px; border-radius: 8px; }
+.pw-toggle:hover { color: var(--accent); }
+
+.auth-error { display: none; margin-bottom: 14px; padding: 11px 14px; border-radius: 10px; font-size: 0.88rem; color: var(--status-high); background: rgba(242,104,92,0.1); border: 1px solid rgba(242,104,92,0.3); }
+.auth-error.is-visible { display: block; }
+.auth-error a { text-decoration: underline; }
+
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--text-faint); font-size: 0.8rem; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--surface-border); }
+.auth-switch { text-align: center; margin-top: 22px; font-size: 0.9rem; color: var(--text-secondary); }
+.auth-switch a { color: var(--accent); font-weight: 600; }
+.auth-fine { margin-top: 14px; font-size: 0.78rem; color: var(--text-faint); text-align: center; }
+
+/* ---------- Signup progress ---------- */
+.progress { margin-bottom: 22px; }
+.progress__top { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+.progress__track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.progress__fill { height: 100%; width: 50%; border-radius: 999px; background: var(--accent); transition: width var(--duration-slow) var(--ease-standard); }
+.step-panel[hidden] { display: none; }
+
+/* ---------- Password strength meter ---------- */
+.strength { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+.strength i { height: 4px; border-radius: 999px; background: rgba(255,255,255,0.1); transition: background var(--duration-fast); }
+.strength[data-level="1"] i:nth-child(-n+1) { background: var(--status-high); }
+.strength[data-level="2"] i:nth-child(-n+2) { background: var(--status-medium); }
+.strength[data-level="3"] i:nth-child(-n+3) { background: #9be564; }
+.strength[data-level="4"] i { background: var(--accent); }
+.strength-label { font-size: 0.78rem; color: var(--text-secondary); margin-top: 6px; min-height: 1.2em; }
+
+.field__hint { font-size: 0.78rem; color: var(--text-faint); }
+.auth-form .profile-type-grid { grid-template-columns: repeat(3, 1fr); }
+.auth-form .profile-type-option { padding: 12px 8px; font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-aside { padding: 24px; gap: 16px; border-right: none; border-bottom: 1px solid var(--surface-border); }
+  .auth-benefits, .auth-aside p, .auth-aside small { display: none; }
+  .auth-aside h2 { font-size: 1.35rem; margin: 0; }
+  .auth-card { padding: 26px 22px; }
+}

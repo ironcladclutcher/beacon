@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beacon | Admin Login</title>
+
+    <link rel="stylesheet" href="css/admin_login.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <div class="logo">
+                <img src="assets/beacon-logo.jpg" alt="Beacon Logo">
+            </div>
+
+            <div class="heading">
+                <h1>Admin Portal</h1>
+                <p>Authorized personnel only</p>
+            </div>
+
+            <form id="admin-login-form">
+
+                <div class="input-group">
+                    <label for="admin-id">Administrator ID</label>
+
+                    <input
+                        type="text"
+                        id="admin-id"
+                        placeholder="Enter your admin ID"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="admin-password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="admin-password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="toggle-password"
+                            class="toggle-password"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <p id="error-message" role="alert"></p>
+
+                <button type="submit" id="login-button">
+                    Sign In
+                </button>
+
+            </form>
+
+            <a href="index.html" class="back-link">
+                ← Back to Beacon
+            </a>
+
+            <div class="footer">
+                <p>Beacon Administration System</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/admin_login.js"></script>
+
+</body>
+</html>

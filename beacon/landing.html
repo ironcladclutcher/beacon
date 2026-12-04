@@ -1,0 +1,239 @@
+<!--
+  FILE: landing.html
+  ROLE: Beacon's public marketing page — the first thing a new visitor
+  sees. Its job is to make a student understand the product in five
+  seconds, feel the cost of NOT using it, and reach the signup page
+  with as little friction as possible. Every claim on this page is true
+  of the app as built (no invented user counts, reviews or timers).
+  Behaviour (scroll reveal, sticky mobile CTA, logged-in nav swap) lives
+  in js/landing.js; styles in css/landing.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beacon — Your deadlines and your money, in one place</title>
+  <meta name="description" content="Beacon is a free student dashboard for tasks, expenses, budgets and deadlines. Your data stays on your device.">
+  <!-- Adds a "js" class before first paint so scroll-reveal never flashes -->
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/glass-3d.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <div class="app-background"></div>
+  <div class="orb orb-1"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="lp-nav glass">
+    <a href="landing.html" class="lp-brand">
+      <img src="assets/beacon-logo.jpg" class="lp-brand__logo" alt="Beacon logo">
+      Beacon
+    </a>
+    <nav class="lp-nav__links" aria-label="Page sections">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lp-nav__cta" id="nav-cta">
+      <a class="btn btn-ghost" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="signup.html">Get started free</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="lp-wrap hero">
+      <div class="hero__copy">
+        <span class="eyebrow">🎓 Built for students · day scholar, hostel or PG</span>
+        <h1>Never miss a deadline. <span class="hl">Never wonder where your money went.</span></h1>
+        <p class="hero__sub">Beacon puts your tasks, expenses and budget on one calm dashboard, so you always know what's due and what's left.</p>
+        <div class="hero__cta" id="hero-cta">
+          <a class="btn btn-primary btn-lg" href="signup.html">Start free — ~30 seconds →</a>
+          <a class="btn btn-lg" href="#how">See how it works</a>
+        </div>
+        <ul class="hero__trust">
+          <li>✓ Free to use</li>
+          <li>✓ No credit card</li>
+          <li>✓ Your data stays on your device</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="mock surface">
+          <span class="mock__label">Preview</span>
+          <div class="mock__dots"><span></span><span></span><span></span></div>
+          <div class="mock__stats">
+            <div class="mock__stat"><small>Pending</small><b>3</b></div>
+            <div class="mock__stat"><small>Done</small><b>1</b></div>
+            <div class="mock__stat"><small>Left to spend</small><b>$90</b></div>
+          </div>
+          <div class="mock__row"><span class="mock__check"></span>Submit database assignment <span class="chip chip--high">High</span></div>
+          <div class="mock__row"><span class="mock__check"></span>Pay hostel mess bill <span class="chip chip--medium">Medium</span></div>
+          <div class="mock__row"><span class="mock__check is-done"></span>Renew library book <span class="chip chip--low">Low</span></div>
+          <div class="mock__budget">
+            <small><span>Monthly budget</span><span>$810 of $900</span></small>
+            <div class="mock__bar"><i></i></div>
+          </div>
+        </div>
+        <div class="float-chip float-chip--a">✓ Deadline caught in time</div>
+        <div class="float-chip float-chip--b">⚠ Budget at 90%</div>
+      </div>
+    </section>
+
+    <!-- ============ FACTS (all true of the app) ============ -->
+    <section class="lp-wrap reveal">
+      <div class="facts glass">
+        <div class="fact"><b>7</b><span>modules in one place</span></div>
+        <div class="fact"><b>10</b><span>student expense categories</span></div>
+        <div class="fact"><b>~30s</b><span>to set up</span></div>
+        <div class="fact"><b>0</b><span>servers holding your data</span></div>
+      </div>
+    </section>
+
+    <!-- ============ PAIN POINTS ============ -->
+    <section class="section">
+      <div class="lp-wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">Sound familiar?</span>
+          <h2>Student life is chaos. Your tools shouldn't add to it.</h2>
+        </div>
+        <div class="pain-grid">
+          <article class="pain surface reveal">
+            <div class="pain__icon">⏰</div>
+            <h3>The deadline you forgot</h3>
+            <p>It was in a chat, a notebook and your head — and now it's due tonight.</p>
+          </article>
+          <article class="pain surface reveal">
+            <div class="pain__icon">💸</div>
+            <h3>The money that vanished</h3>
+            <p>Mess, bus, snacks, subscriptions. Small amounts add up, and month-end arrives with no explanation.</p>
+          </article>
+          <article class="pain surface reveal">
+            <div class="pain__icon">🧩</div>
+            <h3>Five apps, zero clarity</h3>
+            <p>Notes for tasks, a spreadsheet for money, a calendar for dates — and none of them talk to each other.</p>
+          </article>
+        </div>
+        <p class="bridge reveal">There's a simpler way. <span class="hl">One dashboard. One glance.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="lp-wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">Everything you need</span>
+          <h2>Less juggling. More clarity.</h2>
+          <p>Each feature exists to answer one question you actually ask yourself every week.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature surface reveal"><div class="feature__icon">✅</div><h3>Tasks</h3><p>Priorities, categories and due dates, so the urgent thing is always on top. Drag to reorder.</p></article>
+          <article class="feature surface reveal"><div class="feature__icon">💳</div><h3>Expenses</h3><p>Log spending in seconds. Search, filter by category or date, and see exactly where it went.</p></article>
+          <article class="feature surface reveal"><div class="feature__icon">🎯</div><h3>Budget</h3><p>Set a monthly limit and category caps. Bars turn amber at 80%, so you get warned before you overspend, not after.</p></article>
+          <article class="feature surface reveal"><div class="feature__icon">📅</div><h3>Calendar</h3><p>Every deadline on a month view. No more surprise Mondays.</p></article>
+          <article class="feature surface reveal"><div class="feature__icon">📊</div><h3>Analytics</h3><p>Month-over-month spend, completion rate and overdue count, all in a single glance.</p></article>
+          <article class="feature surface reveal"><div class="feature__icon">🎒</div><h3>Made for student life</h3><p>Mess, Books, Rent and Subscriptions are built-in categories. No setup, no spreadsheet templates.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how">
+      <div class="lp-wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">Simple by design</span>
+          <h2>Up and running in three steps</h2>
+        </div>
+        <div class="steps">
+          <article class="step surface reveal"><div class="step__num">1</div><h3>Create your free account</h3><p>Two short steps: who you are, then a password. Optionally set your monthly budget right away.</p></article>
+          <article class="step surface reveal"><div class="step__num">2</div><h3>Add your first task and expense</h3><p>Use the quick-add buttons on your dashboard. It takes a few seconds each.</p></article>
+          <article class="step surface reveal"><div class="step__num">3</div><h3>Let the dashboard do the thinking</h3><p>Totals, progress bars, deadlines and trends update on their own as you add things.</p></article>
+        </div>
+        <div class="steps-cta reveal"><a class="btn btn-primary btn-lg" href="signup.html">Create my free account →</a></div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARISON ============ -->
+    <section class="section">
+      <div class="lp-wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">The difference</span>
+          <h2>Your current system vs. Beacon</h2>
+        </div>
+        <div class="compare surface reveal">
+          <div class="compare__row compare__row--head"><div></div><div>Without Beacon</div><div>With Beacon</div></div>
+          <div class="compare__row"><div>Where deadlines live</div><div class="compare__no">Chats, sticky notes, memory</div><div class="compare__yes">One task list and a calendar</div></div>
+          <div class="compare__row"><div>Knowing your spending</div><div class="compare__no">A guess at month-end</div><div class="compare__yes">Live total vs. your budget</div></div>
+          <div class="compare__row"><div>Overspending warning</div><div class="compare__no">After it happens</div><div class="compare__yes">Bars turn amber at 80%</div></div>
+          <div class="compare__row"><div>Setup</div><div class="compare__no">Build your own spreadsheet</div><div class="compare__yes">Ready in about 30 seconds</div></div>
+          <div class="compare__row"><div>Your data</div><div class="compare__no">Scattered across apps</div><div class="compare__yes">Stays in your browser</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRIVACY ============ -->
+    <section class="section">
+      <div class="lp-wrap">
+        <div class="privacy surface reveal">
+          <div>
+            <span class="eyebrow">🔒 Privacy first</span>
+            <h2>Your data. Your device.</h2>
+            <p>Beacon stores everything in your own browser. There's no server collecting your spending habits and nothing to sell. You can export or wipe it all whenever you like.</p>
+          </div>
+          <ul>
+            <li><span>💾</span><span>Tasks, expenses and budgets are saved locally on your device.</span></li>
+            <li><span>⬇️</span><span>One-click export of everything as a file you own.</span></li>
+            <li><span>🧹</span><span>One-click reset if you ever want a clean slate.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="lp-wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">Questions</span>
+          <h2>Before you start</h2>
+        </div>
+        <div class="faq reveal">
+          <details><summary>Is Beacon really free?</summary><p>Yes. There's no payment step anywhere in the app and no credit card is ever requested.</p></details>
+          <details><summary>Where is my data stored?</summary><p>In your own browser's local storage on the device you use. Nothing is sent to a server.</p></details>
+          <details><summary>Can I try it without making an account?</summary><p>Yes. Choose "Continue as guest" on the login or signup page and you'll land on the dashboard with sample data to explore.</p></details>
+          <details><summary>What if I clear my browser data or switch devices?</summary><p>Because data lives in the browser, clearing it removes it, and a new device starts fresh. Use the Export button regularly to keep a backup file.</p></details>
+          <details><summary>Who is it for?</summary><p>Students — especially day scholars, hostel residents and PG students juggling assignments, mess bills, rent and subscriptions.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="section">
+      <div class="lp-wrap">
+        <div class="final reveal">
+          <h2>Next week's deadline is already on its way. <span class="hl">Be ready for it.</span></h2>
+          <p>Set up Beacon in about 30 seconds, and let future-you say thanks.</p>
+          <a class="btn btn-primary btn-lg" href="signup.html">Start free →</a>
+          <small>Free to use · No credit card · Data stays on your device</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-wrap lp-footer__inner">
+      <span>© 2026 Beacon — a single point of visibility for your tasks and spending.</span>
+      <span><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="#faq">FAQ</a></span>
+    </div>
+  </footer>
+
+  <!-- Mobile-only bar that slides up once the hero CTA is out of view -->
+  <div class="sticky-cta" id="sticky-cta">
+    <a class="btn btn-primary btn-lg" href="signup.html">Start free →</a>
+  </div>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>
